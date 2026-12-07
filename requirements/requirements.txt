@@ -1,7 +1,7 @@
 numpy == 2.5.4
 scipy == 1.18.1
 matplotlib == 3.11.2
-cvxpy == 1.9.3
+cvxpy == 1.9.4
 ecos == 2.0.14
 pytest == 9.2.0 # For unit test
 pytest-xdist == 3.8.0 # For unit test
