@@ -71,6 +71,8 @@ class ThetaStarPlanner:
         open_set, closed_set = dict(), dict()
         open_set[self.calc_grid_index(start_node)] = start_node
 
+        path_found = False
+
         while True:
             if len(open_set) == 0:
                 print("Open set is empty..")
@@ -121,6 +123,7 @@ class ThetaStarPlanner:
                 print("Find goal")
                 goal_node.parent_index = current.parent_index
                 goal_node.cost = current.cost
+                path_found = True
                 break
 
             # Remove the item from the open set
@@ -157,6 +160,9 @@ class ThetaStarPlanner:
                         # This path is the best until now. record it
                         open_set[n_id] = node 
 
+
+        if not path_found:
+            return [], []
 
         rx, ry = self.calc_final_path(goal_node, closed_set)
 
