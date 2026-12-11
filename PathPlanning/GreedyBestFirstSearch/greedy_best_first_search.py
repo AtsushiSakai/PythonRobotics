@@ -70,7 +70,7 @@ class BestFirstSearchPlanner:
         while True:
             if len(open_set) == 0:
                 print("Open set is empty..")
-                break
+                return [], []
 
             c_id = min(
                 open_set,
