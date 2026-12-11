@@ -67,6 +67,8 @@ class BestFirstSearchPlanner:
         open_set, closed_set = dict(), dict()
         open_set[self.calc_grid_index(nstart)] = nstart
 
+        path_found = False
+
         while True:
             if len(open_set) == 0:
                 print("Open set is empty..")
@@ -101,6 +103,7 @@ class BestFirstSearchPlanner:
                 print("Found goal")
                 ngoal.pind = current.pind
                 ngoal.cost = current.cost
+                path_found = True
                 break
 
             # expand_grid search grid based on motion model
@@ -124,6 +127,9 @@ class BestFirstSearchPlanner:
                 else:
                     if open_set[n_id].cost > node.cost:
                         open_set[n_id] = node
+        if not path_found:
+            return [], []
+
         closed_set[ngoal.pind] = current
         rx, ry = self.calc_final_path(ngoal, closed_set)
         return rx, ry
