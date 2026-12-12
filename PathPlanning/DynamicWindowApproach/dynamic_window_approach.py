@@ -134,14 +134,17 @@ def predict_trajectory(x_init, v, y, config):
     """
 
     x = np.array(x_init)
-    trajectory = np.array(x)
+    trajectory = [x.copy()]
     time = 0
     while time <= config.predict_time:
         x = motion(x, [v, y], config.dt)
-        trajectory = np.vstack((trajectory, x))
+        trajectory.append(x.copy())
         time += config.dt
 
-    return trajectory
+    # Preserve the original 1-D result when the horizon yields no steps.
+    if len(trajectory) == 1:
+        return trajectory[0]
+    return np.vstack(trajectory)
 
 
 def calc_control_and_trajectory(x, dw, config, goal, ob):
