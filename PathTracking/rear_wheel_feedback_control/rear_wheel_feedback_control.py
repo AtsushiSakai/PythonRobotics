@@ -104,13 +104,15 @@ def pi_2_pi(angle):
 
 def rear_wheel_feedback_control(state, e, k, yaw_ref):
     v = state.v
+    if v == 0.0:
+        return 0.0
+
     th_e = pi_2_pi(state.yaw - yaw_ref)
 
+    # At zero heading error, curvature and lateral error still affect steering.
+    sinc = 1.0 if th_e == 0.0 else math.sin(th_e) / th_e
     omega = v * k * math.cos(th_e) / (1.0 - k * e) - \
-        KTH * abs(v) * th_e - KE * v * math.sin(th_e) * e / th_e
-
-    if th_e == 0.0 or omega == 0.0:
-        return 0.0
+        KTH * abs(v) * th_e - KE * v * sinc * e
 
     delta = math.atan2(L * omega / v, 1.0)
 
