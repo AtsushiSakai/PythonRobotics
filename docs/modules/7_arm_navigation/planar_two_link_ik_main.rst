@@ -242,6 +242,11 @@ lengths and the desired end-effector position!
 
 :math:`\theta_1 = \cos^{-1}(\frac{x^2 + y^2 - l_0^2 - l_1^2}{2l_0l_1})`
 
+When the arm is fully extended or folded, the cosine is exactly
+:math:`1` or :math:`-1`, respectively. Floating-point arithmetic can
+put the computed value just outside this interval. The simulation clips
+it to :math:`[-1, 1]` before taking the inverse cosine.
+
 This is actually one of two possible solutions for :math:`\theta_1`, but
 we’ll ignore the other possibility for now. This solution will lead us
 to the “arm-down” configuration of the arm, which is what’s shown in the
