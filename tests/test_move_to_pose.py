@@ -75,6 +75,37 @@ def test_reach_goal():
         )
 
 
+def test_speed_limits_preserve_command_curvature(monkeypatch):
+    monkeypatch.setattr(m, "show_animation", False)
+    monkeypatch.setattr(m, "MAX_LINEAR_SPEED", 15)
+    monkeypatch.setattr(m, "MAX_ANGULAR_SPEED", 7)
+    pose = (0.0, 0.0, 1.9, 1.2, 0.06, -1.3)
+    _, raw_v, raw_w = m.controller.calc_control_command(
+        pose[3] - pose[0], pose[4] - pose[1], pose[2], pose[5]
+    )
+    assert abs(raw_w) > m.MAX_ANGULAR_SPEED
+
+    _, _, v_traj, w_traj = m.move_to_pose(*pose)
+    assert np.isclose(w_traj[1] * raw_v, v_traj[1] * raw_w)
+    assert max(np.abs(v_traj)) <= m.MAX_LINEAR_SPEED + 1e-12
+    assert max(np.abs(w_traj)) <= m.MAX_ANGULAR_SPEED + 1e-12
+
+
+def test_sharp_turns_reach_goal_without_direction_chatter(monkeypatch):
+    monkeypatch.setattr(m, "show_animation", False)
+    monkeypatch.setattr(m, "MAX_LINEAR_SPEED", 15)
+    monkeypatch.setattr(m, "MAX_ANGULAR_SPEED", 7)
+    for pose in (
+        (0.0, 0.0, 1.9, 1.2, 0.06, -1.3),
+        (0.0, 0.0, -0.4, 1.9, 1.6, 2.2),
+        (0.0, 0.0, 0.35, -0.9, 1.5, -2.7),
+    ):
+        x, y, v, _ = m.move_to_pose(*pose)
+        assert np.hypot(x[-1] - pose[3], y[-1] - pose[4]) < 0.001
+        signs = np.sign(v[1:])
+        assert np.all(signs == signs[0])
+
+
 def test_max_speed():
     """
     This unit test tests the move_to_pose.py program for a MAX_LINEAR_SPEED and

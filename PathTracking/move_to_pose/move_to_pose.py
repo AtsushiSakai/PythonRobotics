@@ -128,11 +128,10 @@ def move_to_pose(x_start, y_start, theta_start, x_goal, y_goal, theta_goal):
 
         rho, v, w = controller.calc_control_command(x_diff, y_diff, theta, theta_goal)
 
-        if abs(v) > MAX_LINEAR_SPEED:
-            v = np.sign(v) * MAX_LINEAR_SPEED
-
-        if abs(w) > MAX_ANGULAR_SPEED:
-            w = np.sign(w) * MAX_ANGULAR_SPEED
+        # Apply a common limit to preserve the commanded curvature.
+        scale = max(1.0, abs(v) / MAX_LINEAR_SPEED, abs(w) / MAX_ANGULAR_SPEED)
+        v /= scale
+        w /= scale
 
         v_traj.append(v)
         w_traj.append(w)
