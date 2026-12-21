@@ -9,10 +9,10 @@ in PythonRobotics and describe the contents of each directory.
 Steps to setup and run sample codes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Install `Python 3.12.x`_
+1. Install `Python 3.13.x`_
 
-Note that older versions of Python3 might work, but we recommend using
-the specified version, because the sample codes are only tested with it.
+Note that other versions of Python3 might work too. CI currently uses
+Python 3.13 and 3.14.
 
 2. If you prefer to use conda for package management, install
 Anaconda or Miniconda to use `conda`_ command.
@@ -47,11 +47,11 @@ using pip :
 5. Execute python script in each directory.
 
 For example, to run the sample code of `Extended Kalman Filter` in the
-`localization` directory, execute the following command:
+`Localization` directory, execute the following command:
 
 .. code-block::
 
-    >$ cd localization/extended_kalman_filter
+    >$ cd Localization/extended_kalman_filter
 
 	>$ python extended_kalman_filter.py
 
@@ -63,7 +63,7 @@ Please refer to the `Directory structure`_ section for more details on the conte
 
 6. Add star to this repo if you like it 😃.
 
-.. _`Python 3.12.x`: https://www.python.org/
+.. _`Python 3.13.x`: https://www.python.org/
 .. _`conda`: https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html
 .. _`pip`: https://pip.pypa.io/en/stable/
 .. _`the requirements directory`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/requirements
@@ -81,11 +81,12 @@ Sample codes directories:
 - `ArmNavigation`_ : the sample codes of arm navigation algorithms for robotic arms.
 - `Localization`_ : the sample codes of localization algorithms.
 - `Bipedal`_ : the sample codes of bipedal walking algorithms for legged robots.
-- `Control`_ : the sample codes of control algorithms for robotic systems.
+- `InvertedPendulum`_ : the sample codes of inverted pendulum control algorithms based on LQR and MPC.
 - `Mapping`_ : the sample codes of mapping or obstacle shape recognition algorithms.
 - `PathPlanning`_ : the sample codes of path planning algorithms.
 - `PathTracking`_ : the sample codes of path tracking algorithms for car like robots.
 - `SLAM`_ : the sample codes of SLAM algorithms.
+- `MissionPlanning`_ : the sample codes of mission planning algorithms with behavior trees and state machines.
 
 Other directories:
 
@@ -105,11 +106,12 @@ For more details, please refer to the :ref:`How to read this textbook` section.
 .. _`ArmNavigation`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/ArmNavigation
 .. _`Localization`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization
 .. _`Bipedal`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Bipedal
-.. _`Control`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Control
+.. _`InvertedPendulum`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/InvertedPendulum
 .. _`Mapping`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping
 .. _`PathPlanning`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning
 .. _`PathTracking`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking
 .. _`SLAM`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM
+.. _`MissionPlanning`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/MissionPlanning
 .. _`docs`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/docs
 .. _`requirements`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/requirements
 .. _`tests`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/tests
