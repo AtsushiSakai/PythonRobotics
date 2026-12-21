@@ -11,8 +11,8 @@ Steps to setup and run sample codes
 
 1. Install `Python 3.13.x`_
 
-Note that older versions of Python3 might work, but we recommend using
-the specified version, because the sample codes are only tested with it.
+Note that other versions of Python3 might work too. CI currently uses
+Python 3.13 and 3.14.
 
 2. If you prefer to use conda for package management, install
 Anaconda or Miniconda to use `conda`_ command.
@@ -81,10 +81,12 @@ Sample codes directories:
 - `ArmNavigation`_ : the sample codes of arm navigation algorithms for robotic arms.
 - `Localization`_ : the sample codes of localization algorithms.
 - `Bipedal`_ : the sample codes of bipedal walking algorithms for legged robots.
+- `InvertedPendulum`_ : the sample codes of inverted pendulum control algorithms based on LQR and MPC.
 - `Mapping`_ : the sample codes of mapping or obstacle shape recognition algorithms.
 - `PathPlanning`_ : the sample codes of path planning algorithms.
 - `PathTracking`_ : the sample codes of path tracking algorithms for car like robots.
 - `SLAM`_ : the sample codes of SLAM algorithms.
+- `MissionPlanning`_ : the sample codes of mission planning algorithms with behavior trees and state machines.
 
 Other directories:
 
@@ -104,10 +106,12 @@ For more details, please refer to the :ref:`How to read this textbook` section.
 .. _`ArmNavigation`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/ArmNavigation
 .. _`Localization`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization
 .. _`Bipedal`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Bipedal
+.. _`InvertedPendulum`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/InvertedPendulum
 .. _`Mapping`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/Mapping
 .. _`PathPlanning`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning
 .. _`PathTracking`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathTracking
 .. _`SLAM`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/SLAM
+.. _`MissionPlanning`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/MissionPlanning
 .. _`docs`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/docs
 .. _`requirements`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/requirements
 .. _`tests`: https://github.com/AtsushiSakai/PythonRobotics/tree/master/tests
