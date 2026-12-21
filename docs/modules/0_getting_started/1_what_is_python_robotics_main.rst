@@ -80,7 +80,7 @@ Requirements
 PythonRobotics depends only on the following five libraries,
 including Python itself, to run each sample code.
 
--  `Python 3.12.x`_ (for Python runtime)
+-  `Python 3.13.x`_ (for Python runtime)
 -  `NumPy`_ (for matrix operation)
 -  `SciPy`_ (for scientific operation)
 -  `cvxpy`_ (for convex optimization)
@@ -96,7 +96,7 @@ the following additional libraries are required.
 -  `Sphinx`_ (for document generation)
 -  `ruff`_ (for code style check)
 
-.. _`Python 3.12.x`: https://www.python.org/
+.. _`Python 3.13.x`: https://www.python.org/
 .. _`NumPy`: https://numpy.org/
 .. _`SciPy`: https://scipy.org/
 .. _`Matplotlib`: https://matplotlib.org/
