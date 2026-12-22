@@ -101,9 +101,14 @@ def poisson_disk_sampling(orig_points: npt.NDArray, n_points: int,
     while len(selected_ids) < n_points and loop <= MAX_ITER:
         selected_id = rng.choice(range(orig_points.shape[0]))
         base_point = orig_points[selected_id, :]
-        distances = np.linalg.norm(
-            orig_points[np.newaxis, selected_ids] - base_point,
-            axis=2).flatten()
+        selected = orig_points[selected_ids]
+        if np.issubdtype(orig_points.dtype, np.unsignedinteger):
+            # Avoid unsigned wraparound without rounding large coordinates.
+            delta = (np.maximum(selected, base_point)
+                     - np.minimum(selected, base_point))
+        else:
+            delta = selected - base_point
+        distances = np.linalg.norm(delta, axis=1)
         if min(distances) >= min_distance:
             selected_ids.append(selected_id)
         loop += 1
