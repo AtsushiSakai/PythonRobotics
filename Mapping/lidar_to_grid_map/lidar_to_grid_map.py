@@ -76,17 +76,28 @@ def bresenham(start, end):
     return points
 
 
-def calc_grid_map_config(ox, oy, xy_resolution):
-    """
-    Calculates the size, and the maximum distances according to the the
-    measurement center
-    """
-    min_x = round(min(ox) - EXTEND_AREA / 2.0)
-    min_y = round(min(oy) - EXTEND_AREA / 2.0)
-    max_x = round(max(ox) + EXTEND_AREA / 2.0)
-    max_y = round(max(oy) + EXTEND_AREA / 2.0)
-    xw = int(round((max_x - min_x) / xy_resolution))
-    yw = int(round((max_y - min_y) / xy_resolution))
+def calc_grid_map_config(ox, oy, xy_resolution, breshen=True):
+    """Size the grid for the sensor, the ray starts and the occupied cells."""
+    def axis_bounds(points, reserve_west=False):
+        lower = min(0, round(min(points) - EXTEND_AREA / 2.0))
+        if reserve_west and round(-lower / xy_resolution) == 0:
+            # init_flood_fill starts one cell west of the sensor.
+            lower = -xy_resolution
+
+        last = max(points)
+        upper = round(last + EXTEND_AREA / 2.0)
+        size = round((upper - lower) / xy_resolution)
+        sensor = round(-lower / xy_resolution)
+        hit = round((last - lower) / xy_resolution)
+        # Each hit also occupies the neighboring cell in the positive direction.
+        required = max(sensor + 1, hit + 2)
+        if size < required:
+            size = required
+            upper = lower + size * xy_resolution
+        return lower, upper, size
+
+    min_x, max_x, xw = axis_bounds(ox, reserve_west=not breshen)
+    min_y, max_y, yw = axis_bounds(oy)
     print("The grid map is ", xw, "x", yw, ".")
     return min_x, min_y, max_x, max_y, xw, yw
 
@@ -164,7 +175,7 @@ def generate_ray_casting_grid_map(ox, oy, xy_resolution, breshen=True):
     (True) or with flood fill (False)
     """
     min_x, min_y, max_x, max_y, x_w, y_w = calc_grid_map_config(
-        ox, oy, xy_resolution)
+        ox, oy, xy_resolution, breshen=breshen)
     # default 0.5 -- [[0.5 for i in range(y_w)] for i in range(x_w)]
     occupancy_map = np.ones((x_w, y_w)) / 2
     center_x = int(
