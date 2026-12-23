@@ -2,17 +2,12 @@
 
 from dataclasses import dataclass
 
+from ..vehicle.bicycle_model import VehicleState
 from .obstacle import Obstacle
 from .road import Road
 
 
-@dataclass(frozen=True)
-class EgoStart:
-    """Rear axle center, heading in radians, speed in m/s."""
-    x: float
-    y: float
-    yaw: float
-    v: float
+EgoStart = VehicleState  # Keep the original scenario constructor available.
 
 
 @dataclass(frozen=True)

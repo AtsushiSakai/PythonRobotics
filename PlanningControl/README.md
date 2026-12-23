@@ -1,4 +1,36 @@
-# 道路与场景建模
+# 道路场景与车辆运动学
+
+## 车辆运动学演示
+
+在仓库根目录的 robot_nav 环境中执行。
+
+```powershell
+python -m PlanningControl.vehicle_demo
+python -m PlanningControl.vehicle_demo --save PlanningControl/lane_change.png
+```
+
+![开环换道](lane_change.png)
+
+演示给定 4 秒的正弦转向输入，随后回正。绿色矩形为不同时刻的车身，黄色曲线为后轴中心轨迹。输入针对初速 8 m/s 设置，未使用障碍物反馈、规划器或控制器。
+
+```python
+from PlanningControl.environment.scenarios import make_scenario
+from PlanningControl.vehicle.bicycle_model import BicycleModel, ControlCommand
+
+car = BicycleModel(make_scenario("straight").start)
+cmd = ControlCommand(acceleration=1.0, steering=0.05)
+for _ in range(2):  # 0.1 秒控制周期内执行两个仿真步
+    state = car.update(cmd, dt=0.05)
+print(state, car.applied, car.lateral_acceleration)
+print(car.footprint())
+```
+
+- 状态位置取后轴中心，航向角连续累积，左转为正，角度用弧度。轴距 2.5 m，长 4.5 m，宽 2 m，后悬 1 m。footprint() 从左前角起逆时针返回四个世界坐标点。
+- 默认仅前进，速度范围 0 到 15 m/s，加速度范围 −3 到 2 m/s²，转角上限 35°，转角变化率上限 30°/s。可用 VehicleParams 修改参数。
+- 每步先限制前轮转角变化，再保持该角度按恒曲率圆弧积分。步内达到速度边界后按剩余时间匀速或静止。applied 记录本步平均加速度与所用转角。
+- lateral_acceleration 为步末速度平方乘以有符号曲率，仅用于监测。模型不包含轮胎侧滑或附着限制。
+
+## 道路场景预览
 
 在 PythonRobotics 根目录执行。需要 NumPy、SciPy 和 Matplotlib。
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Polygon, Rectangle
 from matplotlib.transforms import Affine2D
 
 if not __package__:
@@ -13,9 +13,10 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from PlanningControl.environment.scenarios import SCENARIOS, make_scenario
+from PlanningControl.vehicle.bicycle_model import BicycleModel
 
 
-def draw(ax, scene):
+def draw(ax, scene, show_ego=True):
     road = scene.road
     left, right = (road.offset_line(d) for d in (road.edges[-1], road.edges[0]))
     outline = [*left, *right[::-1]]
@@ -25,14 +26,13 @@ def draw(ax, scene):
     ax.plot(*road.xy.T, color="#63d6ce", lw=1)
     ax.plot(*road.to_xy(scene.goal_s), marker="D", color="#fbd569", ms=5)
 
-    def vehicle(x, y, yaw, length, width, color, alpha=1, rear=None):
+    def vehicle(x, y, yaw, length, width, color, alpha=1):
         transform = Affine2D().rotate(yaw).translate(x, y) + ax.transData
-        offset = length / 2 if rear is None else rear
-        ax.add_patch(Rectangle((-offset, -width / 2), length, width,
+        ax.add_patch(Rectangle((-length / 2, -width / 2), length, width,
                                transform=transform, color=color, alpha=alpha))
 
-    ego = scene.start
-    vehicle(ego.x, ego.y, ego.yaw, 4.5, 2, "#4be098", rear=1.0)
+    if show_ego:
+        ax.add_patch(Polygon(BicycleModel(scene.start).footprint(), color="#4be098"))
     for actor in scene.obstacles:
         for t in ([0, 2, 4] if actor.speed else [0]):
             p = actor.at(t)
