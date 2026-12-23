@@ -104,8 +104,9 @@ def plot_arrow(x, y, yaw, arrow_length=1.0,
     """
     if not isinstance(x, float):
         for (i_x, i_y, i_yaw) in zip(x, y, yaw):
-            plot_arrow(i_x, i_y, i_yaw, head_width=head_width,
-                       fc=fc, ec=ec, **kwargs)
+            plot_arrow(i_x, i_y, i_yaw, arrow_length=arrow_length,
+                       origin_point_plot_style=origin_point_plot_style,
+                       head_width=head_width, fc=fc, ec=ec, **kwargs)
     else:
         plt.arrow(x, y,
                   arrow_length * math.cos(yaw),
