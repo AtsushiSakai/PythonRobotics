@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frenet · 规划控制仿真回放</title>
+<style>
+*{box-sizing:border-box}
+body{background:#102536;color:#d6e7f0;font:15px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}
+main{width:min(1120px,98vw,calc((100vh - 115px)*1.697));min-width:min(100vw,620px)}
+img{width:100%;display:block;aspect-ratio:112/66;border-radius:12px}
+nav{display:flex;gap:10px;align-items:center;padding:14px 0;flex-wrap:wrap}
+input{flex:1;accent-color:#55f0ca;min-width:85px;cursor:pointer}
+button,select{color:#edf9ff;background:#224258;border:none;border-radius:7px;cursor:pointer;padding:8px 11px}
+button:first-child{background:#55f0ca;color:#102536;font-weight:bold}
+footer{font-size:13px;color:#b5cdd9;padding-bottom:10px}
+output{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<img alt="车辆轨迹与速度、转角、短时横向误差曲线">
+<nav>
+<button id="play">暂停</button><button id="reset">重播</button>
+<input type="range" aria-label="仿真进度" min="0" value="0">
+<output></output>
+<select aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+<button id="full">全屏</button>
+</nav>
+<footer>空格播放或暂停 · 左右键逐帧 · 金色为实际轨迹，绿色为选中轨迹，橙色圆点为未来 1 至 4 秒的预测位置。横向误差相对于刚执行的局部计划。</footer>
+</main>
+<script>
+const frames = __FRAMES__;
+const get = s => document.querySelector(s);
+const slider = get('input'), play = get('#play'), end = frames.length-1;
+slider.max=end;
+let i=0, running=true, last=performance.now(), fraction=0;
+function show(n){
+  i=Math.max(0,Math.min(end,n));
+  slider.value=i;
+  get('img').src=frames[i];
+  get('output').textContent=(i/10).toFixed(1)+' / '+(end/10).toFixed(1)+' s';
+  if(i===end) pause();
+}
+function pause(){running=false;play.textContent='播放'}
+function start(){last=performance.now();fraction=0;running=true;play.textContent='暂停'}
+play.onclick=()=>{if(running)pause();else{if(i===end)show(0);start()}};
+get('#reset').onclick=()=>{show(0);start()};
+slider.oninput=()=>{pause();show(Number(slider.value))};
+get('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.code==='Space'){e.preventDefault();play.click()}
+  if(['ArrowRight','ArrowLeft'].includes(e.code)){
+    e.preventDefault();pause();show(i+(e.code==='ArrowRight'?1:-1))
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function tick(now){
+  if(running){
+    fraction+=Math.max(0,now-last)*parseFloat(get('select').value)/100;
+    if(fraction>=1){show(i+Math.floor(fraction));fraction%=1}
+  }
+  last=now;requestAnimationFrame(tick)
+}
+show(0);requestAnimationFrame(tick)
+</script>
+</html>

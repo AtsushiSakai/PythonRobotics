@@ -16,7 +16,7 @@ from PlanningControl.environment.scenarios import SCENARIOS, make_scenario
 from PlanningControl.vehicle.bicycle_model import BicycleModel
 
 
-def draw(ax, scene, show_ego=True):
+def draw(ax, scene, show_ego=True, obstacle_time=None):
     road = scene.road
     left, right = (road.offset_line(d) for d in (road.edges[-1], road.edges[0]))
     outline = [*left, *right[::-1]]
@@ -34,10 +34,11 @@ def draw(ax, scene, show_ego=True):
     if show_ego:
         ax.add_patch(Polygon(BicycleModel(scene.start).footprint(), color="#4be098"))
     for actor in scene.obstacles:
-        for t in ([0, 2, 4] if actor.speed else [0]):
+        times = [0, 2, 4] if actor.speed else [0]
+        for t in (times if obstacle_time is None else [obstacle_time]):
             p = actor.at(t)
             vehicle(p.x, p.y, p.yaw, p.length, p.width, "#ff865a",
-                    alpha=1 if t == 0 else 0.45)
+                    alpha=1 if t == 0 or obstacle_time is not None else 0.45)
 
     ax.set_aspect("equal")
     ax.set_xlim(-2, 175)
