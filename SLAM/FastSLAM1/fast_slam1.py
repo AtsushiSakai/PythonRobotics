@@ -76,12 +76,15 @@ def calc_final_state(particles):
 
     particles = normalize_weight(particles)
 
+    sin_yaw, cos_yaw = 0.0, 0.0
     for i in range(N_PARTICLE):
         x_est[0, 0] += particles[i].w * particles[i].x
         x_est[1, 0] += particles[i].w * particles[i].y
-        x_est[2, 0] += particles[i].w * particles[i].yaw
+        sin_yaw += particles[i].w * math.sin(particles[i].yaw)
+        cos_yaw += particles[i].w * math.cos(particles[i].yaw)
 
-    x_est[2, 0] = pi_2_pi(x_est[2, 0])
+    # mean of angles: a plain mean of 3.1 and -3.1 would be 0, not pi
+    x_est[2, 0] = math.atan2(sin_yaw, cos_yaw)
 
     return x_est
 

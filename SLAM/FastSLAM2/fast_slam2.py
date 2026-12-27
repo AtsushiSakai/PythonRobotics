@@ -77,12 +77,15 @@ def calc_final_state(particles):
 
     particles = normalize_weight(particles)
 
+    sin_yaw, cos_yaw = 0.0, 0.0
     for i in range(N_PARTICLE):
         x_est[0, 0] += particles[i].w * particles[i].x
         x_est[1, 0] += particles[i].w * particles[i].y
-        x_est[2, 0] += particles[i].w * particles[i].yaw
+        sin_yaw += particles[i].w * math.sin(particles[i].yaw)
+        cos_yaw += particles[i].w * math.cos(particles[i].yaw)
 
-    x_est[2, 0] = pi_2_pi(x_est[2, 0])
+    # mean of angles: a plain mean of 3.1 and -3.1 would be 0, not pi
+    x_est[2, 0] = math.atan2(sin_yaw, cos_yaw)
 
     return x_est
 
@@ -404,7 +407,7 @@ def main():
                 lambda event: [exit(0) if event.key == 'escape' else None])
             plt.plot(rfid[:, 0], rfid[:, 1], "*k")
 
-            for iz in range(len(z[:, 0])):
+            for iz in range(len(z[0, :])):
                 landmark_id = int(z[2, iz])
                 plt.plot([x_est[0][0], rfid[landmark_id, 0]], [
                     x_est[1][0], rfid[landmark_id, 1]], "-k")
