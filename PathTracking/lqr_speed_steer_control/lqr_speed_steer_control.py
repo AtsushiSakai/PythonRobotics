@@ -258,8 +258,8 @@ def calc_speed_profile(cyaw, target_speed):
         if switch:
             speed_profile[i] = 0.0
 
-    # speed down
-    for i in range(40):
+    # Count from the last waypoint (-1), stopping at the start of short paths.
+    for i in range(1, min(40, len(speed_profile)) + 1):
         speed_profile[-i] = target_speed / (50 - i)
         if speed_profile[-i] <= 1.0 / 3.6:
             speed_profile[-i] = 1.0 / 3.6
