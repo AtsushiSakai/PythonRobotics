@@ -101,7 +101,9 @@ def calc_covariance(x_est, px, pw):
     for i in range(n_particle):
         dx = (px[:, i:i + 1] - x_est)
         cov += pw[0, i] * dx @ dx.T
-    cov *= 1.0 / (1.0 - pw @ pw.T)
+    correction = 1.0 - np.sum(pw ** 2)
+    if correction > 0.0:
+        cov /= correction
 
     return cov
 
@@ -111,9 +113,10 @@ def pf_localization(px, pw, z, u):
     Localization with Particle filter
     """
 
+    log_weights = np.full_like(pw, -np.inf, dtype=float)
+    np.log(pw, out=log_weights, where=pw > 0.0)
     for ip in range(NP):
         x = np.array([px[:, ip]]).T
-        w = pw[0, ip]
 
         #  Predict with random input sampling
         ud1 = u[0, 0] + np.random.randn() * R[0, 0] ** 0.5
@@ -127,11 +130,11 @@ def pf_localization(px, pw, z, u):
             dy = x[1, 0] - z[i, 2]
             pre_z = math.hypot(dx, dy)
             dz = pre_z - z[i, 0]
-            w = w * gauss_likelihood(dz, math.sqrt(Q[0, 0]))
+            log_weights[0, ip] -= dz ** 2 / (2.0 * Q[0, 0])
 
         px[:, ip] = x[:, 0]
-        pw[0, ip] = w
 
+    pw = np.exp(log_weights - np.max(log_weights))
     pw = pw / pw.sum()  # normalize
 
     x_est = px.dot(pw.T)

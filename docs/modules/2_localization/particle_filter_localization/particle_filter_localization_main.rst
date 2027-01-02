@@ -15,6 +15,19 @@ It is assumed that the robot can measure a distance from landmarks
 
 These measurements are used for PF localization.
 
+For each particle, add the Gaussian log likelihoods of its range
+residuals :math:`r_{ij}` to the log of its prior weight. The normalizing
+constant is the same for every particle and cancels out:
+
+.. math::
+
+   \ell_i = \log w_i - \sum_j \frac{r_{ij}^2}{2\sigma^2}, \qquad
+   w'_i = \frac{\exp(\ell_i - \max_k \ell_k)}
+               {\sum_j \exp(\ell_j - \max_k \ell_k)}.
+
+Subtracting the largest log weight preserves the weight ratios and makes
+the largest exponential one, even when every likelihood would underflow.
+
 Code Link
 ~~~~~~~~~~~~~
 
@@ -35,6 +48,10 @@ The covariance matrix :math:`\Xi` from particle information is calculated by the
 - :math:`x^i_j` is the :math:`j` th state of the :math:`i` th particle.
 
 - :math:`\mu_j` is the :math:`j` th mean state of particles.
+
+If one particle carries all the weight, the correction denominator is
+zero. The example returns the weighted spread without the correction,
+which is zero for a single surviving particle.
 
 Reference
 ~~~~~~~~~~~
