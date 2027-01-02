@@ -10,6 +10,9 @@ on:
 
 jobs:
   CodeQL-Build:
+    permissions:
+      contents: read
+      security-events: write
 
     # CodeQL runs on ubuntu-latest and windows-latest
     runs-on: ubuntu-latest
