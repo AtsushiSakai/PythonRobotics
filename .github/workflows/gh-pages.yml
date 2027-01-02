@@ -25,6 +25,6 @@ jobs:
         python -m pip install --upgrade pip
         python -m pip install -r requirements/requirements.txt
     - name: Build and Deploy
-      uses: sphinx-notes/pages@v3
+      uses: sphinx-notes/pages@3b962c125b2db7b1f5194d949873fa46d6101d0f # 3.7
       with:
         requirements_path: ./docs/doc_requirements.txt            
