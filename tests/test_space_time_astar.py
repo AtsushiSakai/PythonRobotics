@@ -8,6 +8,17 @@ import numpy as np
 import conftest
 
 
+def test_position_hash_uses_coordinates():
+    position = Position(1, 2)
+    assert hash(position) == hash((1, 2))
+    assert Position(1, 2) in {position}
+    assert Position(2, 1) != position
+
+    position.x = 3
+    assert position == Position(3, 2)
+    assert hash(position) == hash((3, 2))
+
+
 def test_1():
     start = Position(1, 11)
     goal = Position(19, 19)
