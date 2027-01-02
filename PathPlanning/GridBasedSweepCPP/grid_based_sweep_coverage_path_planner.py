@@ -214,7 +214,7 @@ def sweep_path_search(sweep_searcher, grid_map, grid_search_animation=False):
         # for stopping simulation with the esc key.
         fig.canvas.mpl_connect(
             'key_release_event',
-            lambda event: [exit(0) if event.key == 'escape' else None])
+            lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
     while True:
         c_x_index, c_y_index = sweep_searcher.move_target_grid(c_x_index,
@@ -277,7 +277,7 @@ def planning_animation(ox, oy, resolution):  # pragma: no cover
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.plot(ox, oy, "-xb")
             plt.plot(px, py, "-r")
             plt.plot(ipx, ipy, "or")

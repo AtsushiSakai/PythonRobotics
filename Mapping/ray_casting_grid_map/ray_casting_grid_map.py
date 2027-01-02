@@ -7,6 +7,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 """
 
 import math
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -126,7 +127,7 @@ def main():
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
             draw_heatmap(pmap, minx, maxx, miny, maxy, xyreso)
             plt.plot(ox, oy, "xr")
             plt.plot(0.0, 0.0, "ob")

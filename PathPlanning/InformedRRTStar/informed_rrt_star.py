@@ -276,7 +276,7 @@ class InformedRRTStar:
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect(
             'key_release_event', lambda event:
-            [exit(0) if event.key == 'escape' else None])
+            [sys.exit(0) if event.key == 'escape' else None])
         if rnd is not None:
             plt.plot(rnd[0], rnd[1], "^k")
             if c_best != float('inf'):

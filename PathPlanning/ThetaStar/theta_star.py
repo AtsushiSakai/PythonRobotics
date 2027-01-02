@@ -9,6 +9,7 @@ See Wikipedia article (https://cdn.aaai.org/AAAI/2007/AAAI07-187.pdf)
 """
 
 import math
+import sys
 
 import matplotlib.pyplot as plt
 
@@ -111,7 +112,7 @@ class ThetaStarPlanner:
                 # For stopping simulation with the esc key
                 plt.gcf().canvas.mpl_connect(
                     'key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None]
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None]
                 )
 
                 if len(closed_set.keys()) % 10 == 0:

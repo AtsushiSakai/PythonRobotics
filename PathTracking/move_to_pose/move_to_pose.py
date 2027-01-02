@@ -183,7 +183,7 @@ def plot_vehicle(x, y, theta, x_traj, y_traj):  # pragma: no cover
 
     # for stopping simulation with the esc key.
     plt.gcf().canvas.mpl_connect(
-        "key_release_event", lambda event: [exit(0) if event.key == "escape" else None]
+        "key_release_event", lambda event: [sys.exit(0) if event.key == "escape" else None]
     )
 
     plt.xlim(0, 20)

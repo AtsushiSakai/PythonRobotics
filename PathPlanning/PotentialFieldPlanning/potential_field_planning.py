@@ -9,6 +9,7 @@ https://www.cs.cmu.edu/~motionplanning/lecture/Chap4-Potential-Field_howie.pdf
 
 """
 
+import sys
 from collections import deque
 import numpy as np
 import matplotlib.pyplot as plt
@@ -119,7 +120,7 @@ def potential_field_planning(sx, sy, gx, gy, ox, oy, reso, rr):
         draw_heatmap(pmap)
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect('key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
         plt.plot(ix, iy, "*k")
         plt.plot(gix, giy, "*m")
 

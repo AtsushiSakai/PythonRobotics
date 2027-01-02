@@ -8,6 +8,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 
 import math
 import random
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -56,7 +57,7 @@ class LQRPlanner:
             if show_animation:  # pragma: no cover
                 # for stopping simulation with the esc key.
                 plt.gcf().canvas.mpl_connect('key_release_event',
-                        lambda event: [exit(0) if event.key == 'escape' else None])
+                        lambda event: [sys.exit(0) if event.key == 'escape' else None])
                 plt.plot(sx, sy, "or")
                 plt.plot(gx, gy, "ob")
                 plt.plot(rx, ry, "-r")

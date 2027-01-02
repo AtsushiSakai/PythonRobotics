@@ -162,7 +162,7 @@ def simulate(path_ref, goal):
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.plot(path_ref.X(s), path_ref.Y(s), "-r", label="course")
             plt.plot(x, y, "ob", label="trajectory")
             plt.plot(path_ref.X(s0), path_ref.Y(s0), "xg", label="target")

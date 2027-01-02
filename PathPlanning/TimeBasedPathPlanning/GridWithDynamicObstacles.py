@@ -3,6 +3,7 @@ This file implements a grid with a 3d reservation matrix with dimensions for x, 
 is also infrastructure to generate dynamic obstacles that move around the grid. The obstacles' paths
 are stored in the reservation matrix on creation.
 """
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 from enum import Enum
@@ -356,7 +357,7 @@ def main():
 
     # for stopping simulation with the esc key.
     plt.gcf().canvas.mpl_connect(
-        "key_release_event", lambda event: [exit(0) if event.key == "escape" else None]
+        "key_release_event", lambda event: [sys.exit(0) if event.key == "escape" else None]
     )
 
     for i in range(0, grid.time_limit - 1):

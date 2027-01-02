@@ -4,6 +4,7 @@ author: Trung Kien - letrungkien.k53.hut@gmail.com
 """
 
 import math
+import sys
 import time
 
 import matplotlib.pyplot as plt
@@ -183,7 +184,7 @@ def plot_cart(xt, theta):
     # for stopping simulation with the esc key.
     plt.gcf().canvas.mpl_connect(
         'key_release_event',
-        lambda event: [exit(0) if event.key == 'escape' else None])
+        lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
     plt.axis("equal")
 

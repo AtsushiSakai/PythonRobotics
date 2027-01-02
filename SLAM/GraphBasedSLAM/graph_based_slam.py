@@ -190,7 +190,7 @@ def graph_based_slam(x_init, hz):
             x_opt[0:3, i] += dx[i * 3:i * 3 + 3, 0]
 
         diff = (dx.T @ dx)[0, 0]
-        print("iteration: %d, diff: %f" % (itr + 1, diff))
+        print(f"iteration: {itr + 1:d}, diff: {diff:f}")
         if diff < 1.0e-5:
             break
 
@@ -303,7 +303,7 @@ def main():
                 # for stopping simulation with the esc key.
                 plt.gcf().canvas.mpl_connect(
                     'key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
                 plt.plot(RFID[:, 0], RFID[:, 1], "*k")
 
                 plt.plot(hxTrue[0, :].flatten(),

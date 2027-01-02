@@ -12,6 +12,7 @@ by Michael Szmuk and Behcet Acıkmese.
 - EmbersArc/SuccessiveConvexificationFreeFinalTime: Implementation of "Successive Convexification for 6-DoF Mars Rocket Powered Landing with Free-Final-Time" https://github.com/EmbersArc/SuccessiveConvexificationFreeFinalTime
 
 """
+import sys
 import warnings
 from time import time
 import numpy as np
@@ -574,7 +575,7 @@ def plot_animation(X, U):  # pragma: no cover
     ax = fig.add_subplot(projection='3d')
     # for stopping simulation with the esc key.
     fig.canvas.mpl_connect('key_release_event',
-                           lambda event: [exit(0) if event.key == 'escape' else None])
+                           lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
     for k in range(K):
         plt.cla()

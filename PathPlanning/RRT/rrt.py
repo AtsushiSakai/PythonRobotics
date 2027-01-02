@@ -8,6 +8,7 @@ author: AtsushiSakai(@Atsushi_twi)
 
 import math
 import random
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -175,7 +176,7 @@ class RRT:
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect(
             'key_release_event',
-            lambda event: [exit(0) if event.key == 'escape' else None])
+            lambda event: [sys.exit(0) if event.key == 'escape' else None])
         if rnd is not None:
             plt.plot(rnd.x, rnd.y, "^k")
             if self.robot_radius > 0.0:

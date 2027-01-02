@@ -4,6 +4,7 @@ Class for controlling and plotting an arm with an arbitrary number of links.
 Author: Daniel Ingram
 """
 
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -53,7 +54,7 @@ class NLinkArm(object):
         plt.cla()
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect('key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
         for i in range(self.n_links + 1):
             if i is not self.n_links:

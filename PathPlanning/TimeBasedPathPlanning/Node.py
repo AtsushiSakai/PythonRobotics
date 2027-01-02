@@ -3,7 +3,8 @@ from functools import total_ordering
 import numpy as np
 from typing import Sequence
 
-@dataclass(order=True)
+# Keep positions mutable. Avoid changing coordinates while a position is in a set or dict.
+@dataclass(order=True, unsafe_hash=True)
 class Position:
     x: int
     y: int
@@ -25,8 +26,6 @@ class Position:
             f"Subtraction not supported for Position and {type(other)}"
         )
 
-    def __hash__(self):
-        return hash((self.x, self.y))
 
 @dataclass()
 # Note: Total_ordering is used instead of adding `order=True` to the @dataclass decorator because

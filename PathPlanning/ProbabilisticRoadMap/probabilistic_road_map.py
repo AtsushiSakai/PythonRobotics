@@ -7,6 +7,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 """
 
 import math
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.spatial import KDTree
@@ -171,7 +172,7 @@ def dijkstra_planning(sx, sy, gx, gy, road_map, sample_x, sample_y):
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.plot(current.x, current.y, "xg")
             plt.pause(0.001)
 

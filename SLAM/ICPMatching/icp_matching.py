@@ -4,6 +4,7 @@ author: Atsushi Sakai (@Atsushi_twi), Göktuğ Karakaşlı, Shamil Gemuev
 """
 
 import math
+import sys
 
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401 unused import
 import matplotlib.pyplot as plt
@@ -122,7 +123,7 @@ def plot_points(previous_points, current_points, figure):
     # for stopping simulation with the esc key.
     plt.gcf().canvas.mpl_connect(
         'key_release_event',
-        lambda event: [exit(0) if event.key == 'escape' else None])
+        lambda event: [sys.exit(0) if event.key == 'escape' else None])
     if previous_points.shape[0] == 3:
         plt.clf()
         axes = figure.add_subplot(111, projection='3d')

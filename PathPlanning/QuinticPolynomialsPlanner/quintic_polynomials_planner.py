@@ -11,6 +11,7 @@ Reference:
 """
 
 import math
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -146,7 +147,7 @@ def quintic_polynomials_planner(sx, sy, syaw, sv, sa, gx, gy, gyaw, gv, ga, max_
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                                         lambda event: [exit(0) if event.key == 'escape' else None])
+                                         lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.grid(True)
             plt.axis("equal")
             plot_arrow(sx, sy, syaw)

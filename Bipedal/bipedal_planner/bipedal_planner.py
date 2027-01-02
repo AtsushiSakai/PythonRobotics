@@ -2,6 +2,7 @@
 Bipedal Walking with modifying designated footsteps
 author: Takayuki Murooka (takayuki5168)
 """
+import sys
 import numpy as np
 import math
 from matplotlib import pyplot as plt
@@ -126,7 +127,7 @@ class BipedalPlanner(object):
                 plt.gcf().canvas.mpl_connect(
                     'key_release_event',
                     lambda event:
-                    [exit(0) if event.key == 'escape' else None])
+                    [sys.exit(0) if event.key == 'escape' else None])
                 ax.set_zlim(0, z_c * 2)
                 ax.set_xlim(0, 1)
                 ax.set_ylim(-0.5, 0.5)
