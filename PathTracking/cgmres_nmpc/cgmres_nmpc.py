@@ -10,6 +10,7 @@ control, sliding mode control https://github.com/Shunichi09/PythonLinearNonlinea
 
 """
 
+import sys
 from math import cos, sin, radians, atan2
 
 import matplotlib.pyplot as plt
@@ -567,7 +568,7 @@ def animation(plant, controller, dt):
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect(
             'key_release_event',
-            lambda event: [exit(0) if event.key == 'escape' else None])
+            lambda event: [sys.exit(0) if event.key == 'escape' else None])
         plt.plot(plant.history_x, plant.history_y, "-r", label="trajectory")
         plot_car(x, y, yaw, steer=steer)
         plt.axis("equal")

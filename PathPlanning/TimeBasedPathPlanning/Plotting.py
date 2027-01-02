@@ -1,3 +1,4 @@
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.backend_bases import KeyEvent
@@ -32,7 +33,7 @@ def PlotNodePath(grid: Grid, start: Position, goal: Position, path: NodePath):
     # for stopping simulation with the esc key.
     plt.gcf().canvas.mpl_connect(
         "key_release_event",
-        lambda event: [exit(0) if event.key == "escape" else None]
+        lambda event: [sys.exit(0) if event.key == "escape" else None]
         if isinstance(event, KeyEvent) else None
     )
 
@@ -98,7 +99,7 @@ def PlotNodePaths(grid: Grid, start_and_goals: list[StartAndGoal], paths: list[N
     # For stopping simulation with the esc key
     plt.gcf().canvas.mpl_connect(
         "key_release_event",
-        lambda event: [exit(0) if event.key == "escape" else None]
+        lambda event: [sys.exit(0) if event.key == "escape" else None]
         if isinstance(event, KeyEvent) else None
     )
 

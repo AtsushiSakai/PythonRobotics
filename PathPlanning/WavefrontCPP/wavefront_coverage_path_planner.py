@@ -184,7 +184,7 @@ def visualize_path(grid_map, start, goal, path):  # pragma: no cover
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.imshow(grid_map, cmap='Greys')
             plt.plot(ox, oy, "-xb")
             plt.plot(px, py, "-r")

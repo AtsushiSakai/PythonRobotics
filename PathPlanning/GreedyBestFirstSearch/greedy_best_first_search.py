@@ -9,6 +9,7 @@ See Wikipedia article (https://en.wikipedia.org/wiki/Best-first_search)
 """
 
 import math
+import sys
 
 import matplotlib.pyplot as plt
 
@@ -85,7 +86,7 @@ class BestFirstSearchPlanner:
                 # for stopping simulation with the esc key.
                 plt.gcf().canvas.mpl_connect('key_release_event',
                                              lambda event:
-                                             [exit(0)
+                                             [sys.exit(0)
                                               if event.key == 'escape'
                                               else None])
                 if len(closed_set.keys()) % 10 == 0:

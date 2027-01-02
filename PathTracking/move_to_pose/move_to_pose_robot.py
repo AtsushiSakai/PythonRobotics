@@ -10,6 +10,7 @@ P.I. Corke, "Robotics, Vision & Control", Springer 2017, ISBN 978-3-319-54413-7
 
 """
 
+import sys
 import matplotlib.pyplot as plt
 import numpy as np
 import copy
@@ -153,7 +154,7 @@ def run_simulation(robots):
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
             plt.text(0.3, PLOT_WINDOW_SIZE_Y - 1,
                      'Time: {:.2f}'.format(time),

@@ -3,6 +3,7 @@ Obstacle navigation using A* on a toroidal grid
 
 Author: Daniel Ingram (daniel-s-ingram)
 """
+import sys
 from math import pi
 import numpy as np
 import matplotlib.pyplot as plt
@@ -164,7 +165,7 @@ def astar_torus(grid, start_node, goal_node):
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.imshow(grid, cmap=cmap, norm=norm, interpolation=None)
             plt.show()
             plt.pause(1e-2)

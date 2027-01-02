@@ -224,7 +224,7 @@ def do_simulation(cx, cy, cyaw, ck, speed_profile, goal):
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.plot(cx, cy, "-r", label="course")
             plt.plot(x, y, "ob", label="trajectory")
             plt.plot(cx[target_ind], cy[target_ind], "xg", label="target")

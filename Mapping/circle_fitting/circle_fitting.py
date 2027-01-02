@@ -6,6 +6,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 
 """
 
+import sys
 import matplotlib.pyplot as plt
 import math
 import random
@@ -147,7 +148,7 @@ def main():
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
             plt.axis("equal")
             plt.plot(0.0, 0.0, "*r")
             plot_circle(cx, cy, cr)

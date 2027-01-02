@@ -13,6 +13,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 
 import copy
 import math
+import sys
 
 import matplotlib.pyplot as plt
 import matplotlib as mpl
@@ -247,7 +248,7 @@ def main():
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
             draw_heat_map(grid_map.data, mx, my)
             plt.plot(xTrue[0, :], xTrue[1, :], "xr")
             plt.plot(RF_ID[:, 0], RF_ID[:, 1], ".k")

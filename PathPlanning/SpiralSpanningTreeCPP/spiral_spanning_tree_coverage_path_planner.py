@@ -257,7 +257,7 @@ class SpiralSpanningTreeCoveragePlanner:
                 # for stopping simulation with the esc key.
                 plt.gcf().canvas.mpl_connect(
                     'key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
                 # draw spanning tree
                 plt.imshow(self.occ_map, 'gray')

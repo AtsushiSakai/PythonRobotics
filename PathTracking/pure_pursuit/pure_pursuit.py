@@ -264,7 +264,7 @@ def on_key(event):
     if event.key == ' ':  # Space key
         pause_simulation = not pause_simulation
     elif event.key == 'escape':
-        exit(0)
+        sys.exit(0)
 
 def main():
     #  target course
@@ -321,7 +321,7 @@ def main():
             while pause_simulation:
                 plt.pause(0.1)  # Reduce CPU usage
                 if not plt.get_fignums():  # Check if window is closed
-                    exit(0)
+                    sys.exit(0)
 
     # Test
     assert lastIndex >= target_ind, "Cannot goal"

@@ -16,6 +16,7 @@ Reference: https://arxiv.org/abs/1405.5848
 
 import math
 import random
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -568,7 +569,7 @@ class BITStar:
         # for stopping simulation with the esc key.
         plt.gcf().canvas.mpl_connect(
             'key_release_event',
-            lambda event: [exit(0) if event.key == 'escape' else None])
+            lambda event: [sys.exit(0) if event.key == 'escape' else None])
         for rnd in samples:
             if rnd is not None:
                 plt.plot(rnd[0], rnd[1], "^k")

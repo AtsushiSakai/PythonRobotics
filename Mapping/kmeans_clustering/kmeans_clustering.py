@@ -7,6 +7,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 """
 
 import math
+import sys
 import matplotlib.pyplot as plt
 import random
 
@@ -160,7 +161,7 @@ def main():
             plt.cla()
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
             clusters.plot_cluster()
             plt.plot(cx, cy, "or")
             plt.xlim(-2.0, 10.0)

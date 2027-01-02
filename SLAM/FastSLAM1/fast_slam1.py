@@ -7,6 +7,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 """
 
 import math
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -374,7 +375,7 @@ def main():
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event', lambda event:
-                [exit(0) if event.key == 'escape' else None])
+                [sys.exit(0) if event.key == 'escape' else None])
             plt.plot(rfid[:, 0], rfid[:, 1], "*k")
 
             for i in range(N_PARTICLE):

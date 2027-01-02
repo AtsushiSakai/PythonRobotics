@@ -5,6 +5,7 @@ author: Atsushi Sakai (@Atsushi_twi)
 """
 
 import math
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -238,7 +239,7 @@ def main():
             # for stopping simulation with the esc key.
             plt.gcf().canvas.mpl_connect(
                 'key_release_event',
-                lambda event: [exit(0) if event.key == 'escape' else None])
+                lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
             plt.plot(RFID[:, 0], RFID[:, 1], "*k")
             plt.plot(xEst[0], xEst[1], ".r")

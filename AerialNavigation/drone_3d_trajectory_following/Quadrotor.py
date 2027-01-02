@@ -4,6 +4,7 @@ Class for plotting a quadrotor
 Author: Daniel Ingram (daniel-s-ingram)
 """
 
+import sys
 from math import cos, sin
 import numpy as np
 import matplotlib.pyplot as plt
@@ -25,7 +26,7 @@ class Quadrotor():
             fig = plt.figure()
             # for stopping simulation with the esc key.
             fig.canvas.mpl_connect('key_release_event',
-                    lambda event: [exit(0) if event.key == 'escape' else None])
+                    lambda event: [sys.exit(0) if event.key == 'escape' else None])
 
             self.ax = fig.add_subplot(111, projection='3d')
 

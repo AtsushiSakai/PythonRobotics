@@ -12,6 +12,7 @@ Reference: P. I. Corke, "Robotics, Vision & Control", Springer 2017,
 
 """
 
+import sys
 import matplotlib.pyplot as plt
 import numpy as np
 import math
@@ -136,7 +137,7 @@ def main():  # pragma: no cover
     fig.canvas.mpl_connect("button_press_event", click)
     # for stopping simulation with the esc key.
     fig.canvas.mpl_connect('key_release_event', lambda event: [
-                           exit(0) if event.key == 'escape' else None])
+                           sys.exit(0) if event.key == 'escape' else None])
     two_joint_arm()
 
 
