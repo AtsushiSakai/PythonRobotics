@@ -25,6 +25,10 @@ class SpaceTimeAStar(SingleAgentPlanner):
 
     @staticmethod
     def plan(grid: Grid, start: Position, goal: Position, verbose: bool = False) -> NodePath:
+        # Even an immediate move occupies the start at both t=0 and t=1.
+        if grid.time_limit < 2 or not all(grid.valid_position(start, t) for t in (0, 1)):
+            raise Exception("No path found")
+
         open_set: list[Node] = []
         heapq.heappush(
             open_set, Node(start, 0, SpaceTimeAStar.calculate_heuristic(start, goal), -1)
@@ -73,7 +77,7 @@ class SpaceTimeAStar(SingleAgentPlanner):
     @staticmethod
     def generate_successors(
         grid: Grid, goal: Position, parent_node: Node, parent_node_idx: int, verbose: bool, expanded_set: set[Node]
-    ) -> Generator[Node, None, None]:
+    ) -> Generator[Node]:
         diffs = [
             Position(0, 0),
             Position(1, 0),
