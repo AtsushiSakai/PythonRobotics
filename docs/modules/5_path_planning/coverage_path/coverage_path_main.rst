@@ -36,7 +36,16 @@ Reference
 Wavefront path
 ~~~~~~~~~~~~~~
 
-This is a 2D grid based wavefront coverage path planner simulation:
+The wavefront planner assigns a cost to each free cell before choosing
+a coverage order. On the eight-connected grid, ``distance_type="chessboard"``
+counts every move as one. With ``distance_type="euclidean"``, an axial
+move costs one and a diagonal move costs the square root of two.
+
+In ``transform_type="path"`` mode, each step away from the source adds
+``alpha`` times the distance from the departure cell to the nearest obstacle.
+The weight must be nonnegative. A map without obstacles adds no penalty.
+The transform expands the lowest cost first because a route with more steps
+can cost less. Obstacles and unreachable cells keep infinite cost.
 
 .. image:: https://github.com/AtsushiSakai/PythonRoboticsGifs/raw/master/PathPlanning/WavefrontCPP/animation1.gif
 .. image:: https://github.com/AtsushiSakai/PythonRoboticsGifs/raw/master/PathPlanning/WavefrontCPP/animation2.gif

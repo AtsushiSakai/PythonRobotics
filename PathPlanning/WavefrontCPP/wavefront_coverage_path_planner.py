@@ -7,6 +7,7 @@ paper: Planning paths of complete coverage of an unstructured environment
 link: https://pinkwink.kr/attachment/cfile3.uf@1354654A4E8945BD13FE77.pdf
 """
 
+import heapq
 import os
 import sys
 
@@ -28,9 +29,9 @@ def transform(
 
     :param grid_map: 2d binary map
     :param src: distance transform source
-    :param distance_type: type of distance used
+    :param distance_type: edge costs on the grid (chessboard or euclidean)
     :param transform_type: type of transform used
-    :param alpha: weight of Obstacle Transform used when using path_transform
+    :param alpha: nonnegative weight of the obstacle transform in path mode
     """
 
     n_rows, n_cols = grid_map.shape
@@ -40,53 +41,55 @@ def transform(
 
     inc_order = [[0, 1], [1, 1], [1, 0], [1, -1],
                  [0, -1], [-1, -1], [-1, 0], [-1, 1]]
+    # Keep the original spelling working for existing examples.
+    if distance_type == 'eculidean':
+        distance_type = 'euclidean'
     if distance_type == 'chessboard':
-        cost = [1, 1, 1, 1, 1, 1, 1, 1]
-    elif distance_type == 'eculidean':
-        cost = [1, np.sqrt(2), 1, np.sqrt(2), 1, np.sqrt(2), 1, np.sqrt(2)]
+        diagonal = 1.0
+    elif distance_type == 'euclidean':
+        diagonal = np.sqrt(2)
     else:
         sys.exit('Unsupported distance type.')
 
-    transform_matrix = float('inf') * np.ones_like(grid_map, dtype=float)
-    transform_matrix[src[0], src[1]] = 0
-    if transform_type == 'distance':
-        eT = np.zeros_like(grid_map)
-    elif transform_type == 'path':
-        eT = ndimage.distance_transform_cdt(1 - grid_map, distance_type)
-    else:
+    obstacle_distance = np.zeros_like(grid_map, dtype=float)
+    if transform_type == 'path':
+        if alpha < 0:
+            raise ValueError('alpha must be nonnegative')
+        if np.any(grid_map):
+            free = grid_map == 0
+            if distance_type == 'euclidean':
+                obstacle_distance = ndimage.distance_transform_edt(free)
+            else:
+                obstacle_distance = ndimage.distance_transform_cdt(
+                    free, metric='chessboard')
+    elif transform_type != 'distance':
         sys.exit('Unsupported transform type.')
 
-    # set obstacle transform_matrix value to infinity
-    for i in range(n_rows):
-        for j in range(n_cols):
-            if grid_map[i][j] == 1.0:
-                transform_matrix[i][j] = float('inf')
-    is_visited = np.zeros_like(transform_matrix, dtype=bool)
-    is_visited[src[0], src[1]] = True
-    traversal_queue = [src]
-    calculated = set([(src[0] - 1) * n_cols + src[1]])
+    transform_matrix = np.full(grid_map.shape, np.inf)
+    if grid_map[src[0], src[1]]:
+        return transform_matrix
 
-    def is_valid_neighbor(g_i, g_j):
-        return 0 <= g_i < n_rows and 0 <= g_j < n_cols \
-               and not grid_map[g_i][g_j]
+    # A route with more steps can cost less if it uses fewer diagonals.
+    # Expand the lowest cost first, retaining the original penalty at (i, j).
+    transform_matrix[src[0], src[1]] = 0
+    frontier = [(0.0, src[0], src[1])]
+    while frontier:
+        cost, i, j = heapq.heappop(frontier)
+        if cost > transform_matrix[i, j]:
+            continue
 
-    while traversal_queue:
-        i, j = traversal_queue.pop(0)
-        for k, inc in enumerate(inc_order):
-            ni = i + inc[0]
-            nj = j + inc[1]
-            if is_valid_neighbor(ni, nj):
-                is_visited[i][j] = True
+        for di, dj in inc_order:
+            ni, nj = i + di, j + dj
+            if not (0 <= ni < n_rows and 0 <= nj < n_cols):
+                continue
+            if grid_map[ni, nj]:
+                continue
 
-                # update transform_matrix
-                transform_matrix[i][j] = min(
-                    transform_matrix[i][j],
-                    transform_matrix[ni][nj] + cost[k] + alpha * eT[ni][nj])
-
-                if not is_visited[ni][nj] \
-                        and ((ni - 1) * n_cols + nj) not in calculated:
-                    traversal_queue.append((ni, nj))
-                    calculated.add((ni - 1) * n_cols + nj)
+            step = diagonal if di and dj else 1.0
+            candidate = cost + step + alpha * obstacle_distance[i, j]
+            if candidate < transform_matrix[ni, nj]:
+                transform_matrix[ni, nj] = candidate
+                heapq.heappush(frontier, (candidate, ni, nj))
 
     return transform_matrix
 
