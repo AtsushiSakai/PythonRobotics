@@ -242,6 +242,12 @@ lengths and the desired end-effector position!
 
 :math:`\theta_1 = \cos^{-1}(\frac{x^2 + y^2 - l_0^2 - l_1^2}{2l_0l_1})`
 
+At the reachable workspace boundaries, :math:`r = l_0 + l_1` (fully
+extended) or :math:`r = |l_0 - l_1|` (fully folded), the cosine is exactly
+1 or -1, respectively. Floating-point roundoff can move the computed
+value slightly outside this interval. The simulation clips the cosine
+to ``[-1, 1]`` before calling ``numpy.arccos`` to avoid an invalid result.
+
 This is actually one of two possible solutions for :math:`\theta_1`, but
 we’ll ignore the other possibility for now. This solution will lead us
 to the “arm-down” configuration of the arm, which is what’s shown in the
