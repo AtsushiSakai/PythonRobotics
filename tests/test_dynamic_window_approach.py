@@ -1,5 +1,6 @@
 import conftest
 import numpy as np
+import pytest
 
 from PathPlanning.DynamicWindowApproach import dynamic_window_approach as m
 
@@ -42,6 +43,23 @@ def test_stuck_main():
                                  [13.0, 13.0]
                                  ])
     m.main(gx=-5.0, gy=-7.0)
+
+
+def test_predict_trajectory_copies_states_and_keeps_empty_shape():
+    config = m.Config()
+    config.predict_time = 0.2
+    initial = np.array([0.0, 0.0, 0.0, 0.0, 0.0])
+    trajectory = m.predict_trajectory(initial, 1.0, 0.0, config)
+
+    assert trajectory.shape == (4, 5)
+    np.testing.assert_array_equal(trajectory[0], initial)
+    assert not np.shares_memory(trajectory[0], trajectory[1])
+    assert trajectory[-1, 0] == pytest.approx(0.3)
+
+    config.predict_time = -0.1
+    empty = m.predict_trajectory(initial, 1.0, 0.0, config)
+    assert empty.shape == (5,)
+    np.testing.assert_array_equal(empty, initial)
 
 
 if __name__ == '__main__':
