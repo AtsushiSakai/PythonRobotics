@@ -1,3 +1,15 @@
+## [PlanningControl｜Frenet 轨迹规划与 MPC 车辆控制](PlanningControl/README.md)
+
+本分支基于 PythonRobotics 开发闭环仿真系统。以下演示展示车辆如何预测慢车位置、选择换道轨迹，并在超车后回到原车道。
+
+[![MPC 慢车绕行与轨迹筛选](PlanningControl/results/slow_car-mpc.gif)](PlanningControl/README.md)
+
+**70 次仿真**覆盖 40 次完整配置测试和 30 次消融。两种控制器均通过 20 个工况。MPC 的纵向加速度变化更平缓，Pure Pursuit + P 的巡航速度误差更小。
+
+[项目与复现](PlanningControl/README.md) · [技术报告](PlanningControl/docs/technical-report.md) · [PDF](PlanningControl/output/pdf/technical-report.pdf) · [实验与失败记录](PlanningControl/results/baseline/report.md)
+
+---
+
 <img src="https://github.com/AtsushiSakai/PythonRobotics/raw/master/icon.png?raw=true" align="right" width="300" alt="header pic"/>
 
 # PythonRobotics

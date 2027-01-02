@@ -1,0 +1,7 @@
+# Keep generated traces locally. Share the baseline summary and run-level data.
+*/
+!baseline/
+baseline/*.npz
+!baseline/runs.csv
+*.html
+!slow_car-mpc.gif

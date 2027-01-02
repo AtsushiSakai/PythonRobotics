@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "nominal": [
+      8,
+      0
+    ],
+    "slower": [
+      7,
+      0
+    ],
+    "faster": [
+      9,
+      0
+    ],
+    "right": [
+      8,
+      -0.25
+    ],
+    "left": [
+      8,
+      0.25
+    ]
+  },
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "osqp": "1.1.3",
+  "count": 70,
+  "simulation_dt": 0.05,
+  "control_dt": 0.1,
+  "planning_dt": 0.2
+}
