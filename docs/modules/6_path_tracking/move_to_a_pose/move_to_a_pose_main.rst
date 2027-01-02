@@ -102,6 +102,12 @@ The final angular speed command is given by
  
 The linear and angular speeds (Equations :eq:`move_to_a_pose_eq1` and :eq:`move_to_a_pose_eq2`) are the output of the algorithm.
 
+In the ``move_to_pose`` simulation, when either speed exceeds its limit, both
+commands are divided by the largest ratio of a command magnitude to its
+limit (or by one if neither exceeds its limit). Scaling both commands by the
+same factor preserves the commanded path curvature, :math:`\omega/v` for
+nonzero linear speed.
+
 Move to a Pose Robot (Class)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
